@@ -1,0 +1,35 @@
+<resources>
+    <!-- Private tag keys used inside SystemUI clock views. -->
+    <item name="seconds_tick_runnable" type="id" />
+    <item name="clock_display_state" type="id" />
+
+    <!-- Settings UI ids. -->
+    <item name="scroll_view" type="id" />
+    <item name="top_scrim" type="id" />
+    <item name="header_content" type="id" />
+    <item name="status_pill" type="id" />
+    <item name="status_dot" type="id" />
+    <item name="service_status" type="id" />
+    <item name="status_hint" type="id" />
+    <item name="preview_card" type="id" />
+    <item name="live_dot" type="id" />
+    <item name="preview_mode_badge" type="id" />
+    <item name="preview_time" type="id" />
+    <item name="preview_date" type="id" />
+    <item name="seconds_card" type="id" />
+    <item name="show_seconds_switch" type="id" />
+    <item name="format_card" type="id" />
+    <item name="time_format_control" type="id" />
+    <item name="ampm_card" type="id" />
+    <item name="am_pm_control" type="id" />
+    <item name="am_pm_hint" type="id" />
+    <item name="restart_card" type="id" />
+    <item name="restart_systemui_button" type="id" />
+    <item name="action_status" type="id" />
+    <item name="footer_text" type="id" />
+
+    <item name="dialog_card" type="id" />
+    <item name="dialog_icon_badge" type="id" />
+    <item name="dialog_cancel" type="id" />
+    <item name="dialog_confirm" type="id" />
+</resources>

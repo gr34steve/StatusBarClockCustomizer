@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">StatusBar Clock Customizer</string>
+    <string name="app_description">Shows seconds in the status bar clock (SystemUI only). Modern libxposed module.</string>
+
+    <string name="header_kicker">LSPOSED MODULE</string>
+    <string name="header_title">Status Bar\nClock Customizer</string>
+    <string name="header_subtitle">Tune your status bar clock. Changes apply live.</string>
+
+    <string name="service_connected">Connected · %1$s API %2$d</string>
+    <string name="service_disconnected">Not connected to LSPosed</string>
+    <string name="service_disconnected_hint">Enable the module, keep its scope on System UI, then reopen this app.</string>
+    <string name="prefs_read_error">Could not read module settings: %1$s</string>
+    <string name="prefs_write_error">Could not save setting: %1$s</string>
+
+    <string name="preview_kicker">LIVE PREVIEW</string>
+    <string name="preview_hint">Matches how the status bar clock renders.</string>
+
+    <string name="show_seconds_label">Show seconds</string>
+    <string name="show_seconds_hint">Add seconds to the status bar clock.</string>
+
+    <string name="time_format_label">Time format</string>
+    <string name="time_format_hint">Override the system 12/24-hour setting.</string>
+    <string name="time_format_system">System</string>
+    <string name="time_format_12h">12-hour</string>
+    <string name="time_format_24h">24-hour</string>
+
+    <string name="am_pm_label">AM/PM marker</string>
+    <string name="am_pm_hint">Only applies to 12-hour time. Auto follows One UI; Show or Hide forces the marker.</string>
+    <string name="am_pm_auto">Auto</string>
+    <string name="am_pm_show">Show</string>
+    <string name="am_pm_hide">Hide</string>
+
+    <string name="restart_title">System UI</string>
+    <string name="restart_systemui_hint">Reload the status bar after module updates. No full reboot.</string>
+    <string name="restart_systemui_label">Restart System UI</string>
+    <string name="restart_dialog_title">Restart System UI?</string>
+    <string name="restart_dialog_message">The status bar will briefly reload. Only System UI restarts — your device stays on.</string>
+    <string name="restart_confirm">Restart</string>
+    <string name="restart_cancel">Cancel</string>
+    <string name="restart_requested">Restart requested — System UI will return in a moment.</string>
+
+    <string name="footer_text">Scope: System UI only · Safe reload · No full reboot</string>
+</resources>

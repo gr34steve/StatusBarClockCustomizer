@@ -1,0 +1,19 @@
+[versions]
+# Android Gradle Plugin. Matches the official libxposed/example toolchain because
+# io.github.libxposed:service:102.0.0 requires compileSdk 37 (Android 17).
+agp = "9.2.1"
+
+# Modern libxposed API (NOT the legacy de.robv.android.xposed XposedBridge API).
+# 102.0.0 matches the official libxposed/example and LSPosed 2.2.x (including your 2.2.3).
+# module.prop declares minApiVersion=101 so it also runs on API-101 hosts.
+# compileOnly: the framework provides this at runtime; it must NOT be bundled into the APK.
+libxposed-api = "102.0.0"
+# Service helper library used by the module's own Settings UI (bundled in the APK).
+libxposed-service = "102.0.0"
+
+[plugins]
+agp-app = { id = "com.android.application", version.ref = "agp" }
+
+[libraries]
+libxposed-api = { group = "io.github.libxposed", name = "api", version.ref = "libxposed-api" }
+libxposed-service = { group = "io.github.libxposed", name = "service", version.ref = "libxposed-service" }

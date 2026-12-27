@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Modern libxposed modules do NOT use the old xposedmodule/xposedminversion meta-data.
+      Module metadata is declared under app/src/main/resources/META-INF/xposed/.
+    -->
+    <application
+        android:name=".StatusBarClockApp"
+        android:label="@string/app_name"
+        android:description="@string/app_description"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.StatusBarClock">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.StatusBarClock">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

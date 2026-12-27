@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+**/build/
+.kotlin/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Signing credentials
+*.jks
+*.keystore
+keystore.properties
+
+# Secrets and environment files
+.env
+.env.*
+secrets.properties

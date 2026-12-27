@@ -1,0 +1,23 @@
+<resources>
+    <color name="bg_base">#070A14</color>
+    <color name="bg_base_deep">#05070F</color>
+
+    <color name="text_primary">#F4F6FF</color>
+    <color name="text_secondary">#9AA5C4</color>
+    <color name="text_tertiary">#6E79A0</color>
+
+    <color name="accent_indigo">#6C7BFF</color>
+    <color name="accent_cyan">#36C9FF</color>
+    <color name="accent_violet">#9B6BFF</color>
+    <color name="accent">#6C8BFF</color>
+
+    <color name="success">#45E0A0</color>
+    <color name="error">#FF7A8F</color>
+
+    <color name="card_stroke">#26FFFFFF</color>
+    <color name="card_fill_start">#1AFFFFFF</color>
+    <color name="card_fill_end">#0AFFFFFF</color>
+
+    <color name="segment_selected_text">#081120</color>
+    <color name="segment_text">#9AA5C4</color>
+</resources>

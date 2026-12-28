@@ -137,7 +137,7 @@ Goal: optionally show seconds in QS header, lockscreen, AOD.
 - [ ] Update `AGENTS.md` + `README.md` to current v1.1.0 code/toolchain/settings behavior.
 - [ ] Final `./gradlew :app:assembleDebug` + APK metadata check.
 
-## GitHub publishing & nightly releases — CONFIGURED LOCALLY, NOT YET PUSHED (2026-12-28)
+## GitHub publishing & nightly releases — CONFIGURED, PUSHED & ACTIVE (2026-12-28)
 
 - [x] Inspected existing repo/release state: `gr34steve/StatusBarClockCustomizer` is public; one commit `54f8c3f`; remote tag `v0.1.0`; one existing **pre-release** `StatusBarClockCustomizer v0.1.0` with debug APK; no workflows, no CHANGELOG, no stable releases.
 - [x] Removed stray untracked file `BarClockCustomizer project` (ANSI `git show --stat` capture) with user approval.
@@ -152,7 +152,8 @@ Goal: optionally show seconds in QS header, lockscreen, AOD.
 - [x] Added local JVM unit tests (JUnit 4.13.2, test-only): `app/src/test/java/com/example/statusbarclockcustomizer/ClockPrefsTest.kt` (4 tests) and `ClockFormatterTest.kt` (4 tests). `./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon --console=plain` -> `BUILD SUCCESSFUL`, 8 tests passed, 0 failures/skips; APK hash unchanged.
 - [x] Changed repository default Actions workflow permissions from `write` to `read` (verified via GitHub API; new workflow explicitly requests `contents: write` only in release job).
 - [x] User approved commit/push and adding tests (2026-12-28). Manual workflow trigger remains untriggered to avoid publishing during initial configuration.
-- [ ] Pending: commit and push changes to `origin/main`; verify workflow appears under Actions.
+- [x] Committed and pushed to `origin/main` as `7db4153`; verified **Nightly Release** workflow listed active (workflow ID `471387298`); no workflow runs triggered; only existing release remains `v0.1.0` pre-release.
+- [x] Post-push verification: repository Actions default workflow permissions = `read`; `git status` clean and `main` matches `origin/main`.
 
 ## Immediate next step
-- Commit and push nightly workflow, docs and tests to `origin/main`; verify `Nightly Release` workflow is listed; do not manually trigger (schedule will publish nightlies once pushed). Keep never doing a full reboot.
+- Publishing setup complete; **Nightly Release** workflow is active on GitHub (daily 02:00 UTC + manual `workflow_dispatch`). The next scheduled run will build and publish a nightly pre-release if the commit is not already released; manual first run can be triggered from Actions if desired. Keep never doing a full reboot.

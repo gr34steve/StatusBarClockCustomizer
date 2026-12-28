@@ -58,4 +58,7 @@ dependencies {
     // This one IS bundled: SystemUI never loads these UI classes, and the app needs
     // XposedService/XposedServiceHelper to talk to the LSPosed framework.
     implementation(libs.libxposed.service)
+
+    // Local JVM unit tests only; JUnit is not included in the APK.
+    testImplementation(libs.junit)
 }

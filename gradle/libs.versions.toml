@@ -11,9 +11,13 @@ libxposed-api = "102.0.0"
 # Service helper library used by the module's own Settings UI (bundled in the APK).
 libxposed-service = "102.0.0"
 
+# JUnit 4 for local JVM unit tests (test-only, not packaged in the APK).
+junit = "4.13.2"
+
 [plugins]
 agp-app = { id = "com.android.application", version.ref = "agp" }
 
 [libraries]
 libxposed-api = { group = "io.github.libxposed", name = "api", version.ref = "libxposed-api" }
 libxposed-service = { group = "io.github.libxposed", name = "service", version.ref = "libxposed-service" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }

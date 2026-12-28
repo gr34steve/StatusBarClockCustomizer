@@ -64,6 +64,37 @@ gradlew.bat :app:assembleDebug        # Windows
 
 Output APK: `app/build/outputs/apk/debug/app-debug.apk`
 
+## Releases and nightly builds
+
+### Stable releases
+
+Stable releases are published on the GitHub **Releases** page as regular (non-pre-release) releases and marked **Latest**:
+
+https://github.com/gr34steve/StatusBarClockCustomizer/releases
+
+Stable release tags follow `vMAJOR.MINOR.PATCH` and match `versionName` / `versionCode` in `app/build.gradle.kts`. Stable releases are created manually only after build and tests pass and the release is approved. Nightly builds never replace or become stable releases.
+
+> No stable release has been published yet. The existing `v0.1.0` release is an early pre-release.
+
+### Nightly builds
+
+Nightly builds are automated **experimental pre-releases** built from the latest `main` branch every night at **02:00 UTC** by the `.github/workflows/nightly.yml` workflow.
+
+- They appear on the GitHub **Releases** page clearly marked **Pre-release**, with tags like `nightly-20261228`.
+- They are **experimental debug builds for testing only** — not production or stable releases. They are debug-signed, may contain unfinished changes, and come with no stability guarantee.
+- Each nightly release includes a debug APK named like `StatusBarClockCustomizer-nightly-YYYYMMDD-<shortsha>-debug.apk`, plus release notes containing the build date, full commit SHA, branch, module version and APK SHA-256.
+- A new nightly pre-release is created only if the build and available tests succeed.
+- Duplicate protection: rerunning on the same day (existing `nightly-YYYYMMDD` tag) or for a commit that already has a nightly release skips publishing a duplicate release.
+
+### Manually trigger a nightly build
+
+1. Open the repository on GitHub.
+2. Go to **Actions** → **Nightly Release**.
+3. Click **Run workflow**.
+4. Select the `main` branch and click **Run workflow**.
+
+The workflow checks out the latest code, sets up Java 17 and Android SDK Platform 37, runs `./gradlew :app:assembleDebug :app:testDebugUnitTest`, and publishes a **pre-release** with the APK only if the build and tests pass.
+
 ## How to use (on your phone)
 
 1. Install `app-debug.apk`.

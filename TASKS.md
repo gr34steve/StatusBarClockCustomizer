@@ -2,7 +2,7 @@
 
 > Canonical task file. Updated by the AI agent after every meaningful step.
 > Mirrored to `/home/steve/.opencode/plan/task.md`.
-> Last updated: 2026-12-27 15:30
+> Last updated: 2026-12-28
 
 ## Safety / operating rules (do not violate)
 
@@ -137,5 +137,22 @@ Goal: optionally show seconds in QS header, lockscreen, AOD.
 - [ ] Update `AGENTS.md` + `README.md` to current v1.1.0 code/toolchain/settings behavior.
 - [ ] Final `./gradlew :app:assembleDebug` + APK metadata check.
 
+## GitHub publishing & nightly releases — CONFIGURED LOCALLY, NOT YET PUSHED (2026-12-28)
+
+- [x] Inspected existing repo/release state: `gr34steve/StatusBarClockCustomizer` is public; one commit `54f8c3f`; remote tag `v0.1.0`; one existing **pre-release** `StatusBarClockCustomizer v0.1.0` with debug APK; no workflows, no CHANGELOG, no stable releases.
+- [x] Removed stray untracked file `BarClockCustomizer project` (ANSI `git show --stat` capture) with user approval.
+- [x] Added `.github/workflows/nightly.yml`:
+  - Triggers: daily `schedule` at `02:00 UTC` + `workflow_dispatch`.
+  - `build` job: read-only `contents`, checkout pinned SHA, Temurin Java 17, Android SDK platform `android-37.0` + build-tools `36.0.0`, runs `./gradlew :app:assembleDebug :app:testDebugUnitTest`, verifies `META-INF/xposed/module.prop`, stages renamed APK + experimental release notes, uploads artifact.
+  - `release` job: `needs: build`, `contents: write` only, duplicate guards (existing `nightly-YYYYMMDD` tag or existing nightly tag for same commit -> skip), creates pre-release `nightly-YYYYMMDD` via `gh release create --prerelease --target <sha>` with debug APK asset and notes (experimental warning, UTC date, commit, branch, version, SHA-256, run link).
+  - Actions pinned to full commit SHAs; no signing keys/secrets used.
+- [x] Added `CHANGELOG.md` (current 1.3.0 work + historical 0.1.0 pre-release).
+- [x] Updated `README.md` with stable releases, nightly builds explanation, and manual trigger instructions.
+- [x] Local verification: workflow YAML parsed/schema-checked with Python (triggers, permissions, pinned SHAs, `needs`, prerelease flag); all run blocks passed `bash -n`; APK verified at `app/build/outputs/apk/debug/app-debug.apk` (1,321,100 bytes, SHA-256 `c531711c97f57b5da93e8eaaa6e43beb21fafaf85ee156506550ba07a91dc07f`); metadata extraction and APK staging logic tested.
+- [x] Added local JVM unit tests (JUnit 4.13.2, test-only): `app/src/test/java/com/example/statusbarclockcustomizer/ClockPrefsTest.kt` (4 tests) and `ClockFormatterTest.kt` (4 tests). `./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon --console=plain` -> `BUILD SUCCESSFUL`, 8 tests passed, 0 failures/skips; APK hash unchanged.
+- [x] Changed repository default Actions workflow permissions from `write` to `read` (verified via GitHub API; new workflow explicitly requests `contents: write` only in release job).
+- [x] User approved commit/push and adding tests (2026-12-28). Manual workflow trigger remains untriggered to avoid publishing during initial configuration.
+- [ ] Pending: commit and push changes to `origin/main`; verify workflow appears under Actions.
+
 ## Immediate next step
-- v1.3.0 is complete and verified; no pending work. Await user feedback or new feature request. Keep never doing a full reboot.
+- Commit and push nightly workflow, docs and tests to `origin/main`; verify `Nightly Release` workflow is listed; do not manually trigger (schedule will publish nightlies once pushed). Keep never doing a full reboot.

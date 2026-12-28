@@ -2,7 +2,7 @@
 
 A polished **modern libxposed** module for LSPosed that customizes the Android status-bar clock.
 
-- Version: **1.3.0** (versionCode 4)
+- Version: **v0.1.0 pre-release** (versionCode 4) — not a stable release; first stable release will be **v1.0.0**
 - Target: **SystemUI only** (`com.android.systemui`)
 - API: modern `io.github.libxposed:api:102.0.0` (`compileOnly`, `minApiVersion=101`, `targetApiVersion=102`)
 - Service helper: `io.github.libxposed:service:102.0.0` for the Settings app
@@ -36,7 +36,7 @@ Remote preferences group `statusbar_clock`:
 
 - `gradlew`, `gradlew.bat`, `gradle/wrapper/` — Gradle 9.5.1 wrapper
 - `gradle/libs.versions.toml` — AGP `9.2.1`, libxposed API/service `102.0.0`
-- `app/build.gradle.kts` — `compileSdk 37`, `minSdk 26`, `targetSdk 35`, version 1.3.0 / code 4
+- `app/build.gradle.kts` — `compileSdk 37`, `minSdk 26`, `targetSdk 35`, version 0.1.0 pre-release / code 4
 - `app/src/main/java/com/example/statusbarclockcustomizer/MainModule.kt` — module entry point, SystemUI hooks, seconds ticker, prefs refresh, SystemUI restart request handling
 - `ClockPrefs.kt`, `ClockFormatter.kt` — shared preference keys and time-format rules used by both SystemUI and Settings preview
 - `MainActivity.kt` — Settings screen logic, live preview, animations, restart dialog
@@ -72,7 +72,12 @@ Stable releases are published on the GitHub **Releases** page as regular (non-pr
 
 https://github.com/gr34steve/StatusBarClockCustomizer/releases
 
-Stable release tags follow `vMAJOR.MINOR.PATCH` and match `versionName` / `versionCode` in `app/build.gradle.kts`. Stable releases are created manually only after build and tests pass and the release is approved. Nightly builds never replace or become stable releases.
+Current versioning policy:
+- **Pre-release / development versions** use `v0.x.y`; the current version is **v0.1.0** and it is **not** a stable release.
+- The **first stable release** will be **v1.0.0**.
+- After that, stable release tags follow `vMAJOR.MINOR.PATCH` and match `versionName` / `versionCode` in `app/build.gradle.kts`.
+
+Stable releases are created manually only after build and tests pass and the release is approved. Nightly builds never replace or become stable releases.
 
 > No stable release has been published yet. The existing `v0.1.0` release is an early pre-release.
 

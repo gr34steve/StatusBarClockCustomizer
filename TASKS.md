@@ -155,5 +155,16 @@ Goal: optionally show seconds in QS header, lockscreen, AOD.
 - [x] Committed and pushed to `origin/main` as `7db4153`; verified **Nightly Release** workflow listed active (workflow ID `471387298`); no workflow runs triggered; only existing release remains `v0.1.0` pre-release.
 - [x] Post-push verification: repository Actions default workflow permissions = `read`; `git status` clean and `main` matches `origin/main`.
 
+## Version naming update — v0.1.0 pre-release; first stable release v1.0.0 (2026-12-28)
+
+- [x] User policy confirmed: current version is **v0.1.0** and is **not** a stable release; the first stable release will be named **v1.0.0**.
+- [x] Updated `app/build.gradle.kts`: `versionName` `"1.3.0"` -> `"0.1.0"`; kept `versionCode = 4` (monotonic, preserves update path over installed versionCode 4).
+- [x] Updated `README.md`: current version shown as v0.1.0 pre-release; versioning policy added (`v0.x.y` pre-releases, first stable `v1.0.0`, then SemVer).
+- [x] Updated `CHANGELOG.md`: consolidated former internal `1.3.0` entries under `[0.1.0]` pre-release; post-release workflow/test/version-naming changes under `[Unreleased]`.
+- [x] Updated `AGENTS.md` current version/state/toolchain and historical verification wording to v0.1.0 pre-release.
+- [x] Verification: `./gradlew :app:assembleDebug :app:testDebugUnitTest --no-daemon --console=plain` -> `BUILD SUCCESSFUL`; `aapt2 dump badging` confirms `versionCode='4' versionName='0.1.0'`; 8 unit tests passing; APK `app/build/outputs/apk/debug/app-debug.apk` 1,321,100 bytes, SHA-256 `bf2741707e8bb9158be4adbd0b35bc678edf84337f4777cd8b261736430df133`.
+- [x] Existing GitHub release/tag `v0.1.0` left unchanged; no stable release created; no remote changes made.
+- [ ] Pending user approval: commit and push version naming updates.
+
 ## Immediate next step
-- Publishing setup complete; **Nightly Release** workflow is active on GitHub (daily 02:00 UTC + manual `workflow_dispatch`). The next scheduled run will build and publish a nightly pre-release if the commit is not already released; manual first run can be triggered from Actions if desired. Keep never doing a full reboot.
+- Await approval to commit/push the version naming updates (`0.1.0` pre-release, first stable `1.0.0`); nightly workflow remains active and will use the new `versionName` on its next build. Keep never doing a full reboot.

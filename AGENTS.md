@@ -3,7 +3,7 @@
 ## Goal
 Continue development of **StatusBar Clock Customizer**, a beginner-friendly **LSPosed module** using the **modern libxposed API** (not legacy XposedBridge).
 
-Current release: **v1.3.0 (versionCode 4)** — SystemUI-only clock customizer with a polished Settings app.
+Current version: **v0.1.0 pre-release (versionCode 4)** — SystemUI-only clock customizer with a polished Settings app. This is **not** a stable release; the first stable release will be **v1.0.0**.
 
 ## User's device / framework
 - Samsung Galaxy A56 (SM-A566B), Android 17 / One UI, SDK 37
@@ -20,7 +20,7 @@ Current release: **v1.3.0 (versionCode 4)** — SystemUI-only clock customizer w
 6. Never claim something works without testing it. Update `TASKS.md` and mirror `/home/steve/.opencode/plan/task.md` after meaningful steps.
 7. Android 17 / One UI exact SystemUI clock internals are verified only for the current device/ROM; do not invent Samsung-specific class/method names. Use log tag `StatusBarClockCustomizer` to diagnose.
 
-## Current state (v1.3.0, versionCode 4)
+## Current state (v0.1.0 pre-release, versionCode 4)
 Project root: `StatusBarClockCustomizer/` (Android Studio / Gradle Kotlin DSL).
 
 ### Features
@@ -54,8 +54,8 @@ Project root: `StatusBarClockCustomizer/` (Android Studio / Gradle Kotlin DSL).
 ### Toolchain / build
 - `gradle/libs.versions.toml`: AGP `9.2.1`, `io.github.libxposed:api:102.0.0` (`compileOnly`), `io.github.libxposed:service:102.0.0` (`implementation`).
 - Gradle wrapper `9.5.1` (`gradle-wrapper.properties`), Java/Kotlin 17 toolchain (AGP 9 built-in Kotlin).
-- `app/build.gradle.kts`: `compileSdk = 37` (required by `libxposed:service:102.0.0`), `minSdk = 26`, `targetSdk = 35`, `versionCode = 4`, `versionName = "1.3.0"`, `packaging.resources.merges += "META-INF/xposed/*"`.
-- Build: `./gradlew :app:assembleDebug` → `BUILD SUCCESSFUL`; APK at `app/build/outputs/apk/debug/app-debug.apk` (1,377,569 bytes for v1.3.0), contains `META-INF/xposed/{java_init.list,module.prop,scope.list}` and bundled font resources.
+- `app/build.gradle.kts`: `compileSdk = 37` (required by `libxposed:service:102.0.0`), `minSdk = 26`, `targetSdk = 35`, `versionCode = 4`, `versionName = "0.1.0"`, `packaging.resources.merges += "META-INF/xposed/*"`.
+- Build: `./gradlew :app:assembleDebug` → `BUILD SUCCESSFUL`; APK at `app/build/outputs/apk/debug/app-debug.apk`, contains `META-INF/xposed/{java_init.list,module.prop,scope.list}` and bundled font resources.
 
 ## Critical API fact (do not regress)
 The earlier draft used **API 100** annotations (`@XposedHooker`, `@AfterInvocation`, `hook(method, HookerClass)`, `log(String)`). Those **do not exist in libxposed API 101/102** and were removed. Current code matches the official `libxposed/example`:
@@ -65,9 +65,9 @@ The earlier draft used **API 100** annotations (`@XposedHooker`, `@AfterInvocati
 
 ## Verification status (2026-12-27)
 - v1.2 core verified on device: live `show_seconds`, `time_format`, `am_pm` updates; screenshots/logs; Restart System UI changed SystemUI PID (`19557`→`9155`, later `4684`→`22779`), kernel uptime continued, no reboot/loop, prefs persisted across process restart.
-- v1.3.0 polished UI built, installed and verified:
+- v0.1.0 pre-release (previously labeled 1.3.0 before the version-naming update) polished UI built, installed and verified:
   - Screenshots inspected: header/glass cards/live preview/segmented selectors/custom toggle/custom dialog/footer; fonts render correctly.
-  - Soft reboot loaded final v1.3.0 into SystemUI (prefs loaded, both hooks installed, seconds tick applied). Live pref updates observed in SystemUI logs for all format/marker/toggle combinations; defaults restored: `show_seconds=true time_format=system am_pm=auto`.
+  - Soft reboot loaded final polished build into SystemUI (prefs loaded, both hooks installed, seconds tick applied). Live pref updates observed in SystemUI logs for all format/marker/toggle combinations; defaults restored: `show_seconds=true time_format=system am_pm=auto`.
   - After updating the module APK, the already-running SystemUI process can stop seeing remote-pref writes until SystemUI restarts (observed twice). `Restart System UI` button itself needs the pref write to arrive; if the stale connection blocks it, run the approved soft-reboot command (or reload SystemUI) once. Fresh SystemUI process reconnects to remote prefs and the button works normally.
   - Note: shortly after the final soft reboot, under very high post-boot load (load avg ~68), an `ANR in com.android.systemui` occurred for `[Gesture Monitor] edge-swipe`; the user closed it, SystemUI respawned (PID 31881), module loaded normally and live prefs continued working. Keep this in mind if `adb devices`/focus looks odd right after soft reboot; wait for boot_completed=1 and SystemUI to settle.
 

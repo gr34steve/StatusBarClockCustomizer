@@ -17,8 +17,9 @@ android {
         // Target SDK of the module APK. This is independent of the phone's Android version.
         targetSdk = 35
 
+        // Current pre-release version. The first stable release will be 1.0.0.
         versionCode = 4
-        versionName = "1.3.0"
+        versionName = "0.1.0"
     }
 
     buildTypes {

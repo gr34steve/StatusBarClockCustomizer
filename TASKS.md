@@ -164,7 +164,7 @@ Goal: optionally show seconds in QS header, lockscreen, AOD.
 - [x] Updated `AGENTS.md` current version/state/toolchain and historical verification wording to v0.1.0 pre-release.
 - [x] Verification: `./gradlew :app:assembleDebug :app:testDebugUnitTest --no-daemon --console=plain` -> `BUILD SUCCESSFUL`; `aapt2 dump badging` confirms `versionCode='4' versionName='0.1.0'`; 8 unit tests passing; APK `app/build/outputs/apk/debug/app-debug.apk` 1,321,100 bytes, SHA-256 `bf2741707e8bb9158be4adbd0b35bc678edf84337f4777cd8b261736430df133`.
 - [x] Existing GitHub release/tag `v0.1.0` left unchanged; no stable release created; no remote changes made.
-- [ ] Pending user approval: commit and push version naming updates.
+- [x] Committed and pushed to `origin/main` as `3f31fe1` (2026-12-28).
 
 ## Immediate next step
-- Await approval to commit/push the version naming updates (`0.1.0` pre-release, first stable `1.0.0`); nightly workflow remains active and will use the new `versionName` on its next build. Keep never doing a full reboot.
+- Version naming update pushed (`0.1.0` pre-release, first stable `1.0.0`); nightly workflow remains active and will use the new `versionName` on its next build. Keep never doing a full reboot.
